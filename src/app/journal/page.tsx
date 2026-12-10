@@ -1,5 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
+import styles from "./journal.module.css";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Jewellery Style Journal",
+  description: "Read AARTI style notes on choosing jewellery and noticing design details in the catalogue.",
+  path: "/journal",
+  image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85",
+  imageAlt: "Gold jewellery styled for everyday wear",
+});
 
 const stories = [
   {
@@ -28,7 +38,7 @@ const stories = [
 
 export default function Journal() {
   return (
-    <>
+    <div className={styles.page}>
       <div className="page-hero">
         <p className="eyebrow">STYLE &amp; DETAIL</p>
         <h1>Ideas to wear your way</h1>
@@ -59,6 +69,6 @@ export default function Journal() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }

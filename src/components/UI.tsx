@@ -2,11 +2,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Product } from "@/data/products";
+import type { Product } from "@/data/products";
+import styles from "./ProductCard.module.css";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="product-card">
+    <article className={`${styles.anchor} product-card`}>
       <div className="product-photo">
         <Link className="product-image-link" href={`/product/${product.id}`} draggable={false}>
           <Image
@@ -18,14 +19,14 @@ export function ProductCard({ product }: { product: Product }) {
           />
         </Link>
         {product.tag && <span className="product-tag">{product.tag}</span>}
-        <Link className="quick-view" href={`/product/${product.id}`}>
-          Discover piece <ArrowUpRight size={14} />
-        </Link>
       </div>
       <div className="product-meta">
-        <span>{product.category} · {product.metal}</span>
+        <span>{product.category} · {product.metal} · {product.purity}</span>
         <Link href={`/product/${product.id}`} className="product-name">
           {product.name}
+        </Link>
+        <Link href={`/product/${product.id}`} className={styles.detailsLink}>
+          View details <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </article>

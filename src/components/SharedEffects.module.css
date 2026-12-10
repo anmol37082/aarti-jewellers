@@ -1,0 +1,86 @@
+.anchor { position: relative; }
+
+.skipLink {
+  position: fixed;
+  z-index: 300;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  padding: 10px 14px;
+  background: var(--ivory);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.skipLink:focus { transform: translateY(0); }
+
+/* SharedEffects styles */
+.anchor :global(h1) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+.anchor :global(h2) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+.anchor :global(h3) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+.anchor :global(h4) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+.anchor :global(.button) {
+    min-height: 48px;
+  }
+.anchor :global(.button-gold) {
+    background: var(--navy);
+    color: #fff;
+  }
+.anchor :global(.button-gold:hover) {
+    background: #124634;
+  }
+.anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment)) {
+  padding-block: clamp(42px, 4.5vw, 62px);
+}
+
+.anchor :global(.page-body) {
+  padding-block: clamp(42px, 4.5vw, 62px);
+}
+
+.anchor :global(.featured-collections),
+.anchor :global(.journal-teaser) {
+  padding-block: clamp(42px, 4.5vw, 62px);
+}
+
+.anchor :global(h1),
+.anchor :global(h2),
+.anchor :global(h3),
+.anchor :global(h4) {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.anchor :global(p) {
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+@media (max-width: 780px) {
+  .anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment)) {
+    padding-block: 40px;
+  }
+
+  .anchor :global(.page-body) {
+    padding-block: 40px 48px;
+  }
+
+  .anchor :global(.featured-collections),
+  .anchor :global(.journal-teaser) {
+    padding-block: 40px;
+  }
+}
+

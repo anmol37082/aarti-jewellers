@@ -1,0 +1,90 @@
+.page {
+  --journal-card-radius: 18px;
+}
+
+.page :global(.page-body .journal-grid) {
+  display: grid;
+  width: min(1100px, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0 auto;
+}
+
+.page :global(.journal-card) {
+  min-width: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 14px 14px 24px;
+  border: 1px solid rgba(8, 45, 34, 0.08);
+  border-radius: var(--journal-card-radius);
+  background: #fffdf8;
+  box-shadow: 0 12px 32px rgba(8, 45, 34, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.page :global(.journal-card:hover) {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(8, 45, 34, 0.1);
+}
+
+.page :global(.journal-image) {
+  position: relative;
+  height: clamp(220px, 26vw, 320px);
+  overflow: hidden;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: #e8e1d6;
+}
+
+.page :global(.journal-card small),
+.page :global(.journal-card h3),
+.page :global(.journal-card p),
+.page :global(.journal-card .text-link) {
+  margin-right: 10px;
+  margin-left: 10px;
+}
+
+.page :global(.journal-card small) {
+  color: #a98110;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.page :global(.journal-card h3) {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font: 500 clamp(23px, 2.4vw, 29px) / 1.2 var(--font-heading);
+}
+
+.page :global(.journal-card p) {
+  max-width: 520px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.page :global(.journal-card .text-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .page :global(.page-body .journal-grid) {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .page :global(.journal-image) {
+    height: clamp(210px, 58vw, 300px);
+  }
+}

@@ -1,4 +1,35 @@
-"use client";
-import {useMemo,useState} from "react";import {useParams} from "next/navigation";import {products} from "@/data/products";import {ProductCard} from "@/components/UI";
-const labels:Record<string,string>={all:"All Jewellery",gold:"Gold Collection",diamond:"Diamond Collection",silver:"Silver Collection",bridal:"Bridal Collection",men:"Men's Collection",daily:"Daily Wear", "new-arrivals":"New Arrivals","best-sellers":"Best Sellers"};
-export default function Collection(){const params=useParams<{slug:string}>();const slug=params.slug;const title=labels[slug]||"Explore Jewellery";const [q,setQ]=useState("");const [cat,setCat]=useState("All");const data=useMemo(()=>{let list=products.filter(p=>slug==="all"||slug==="new-arrivals"||slug==="best-sellers"||(slug==="men"?p.category==="Men's":slug==="daily"?p.occasion==="Everyday":p.category.toLowerCase()===slug));if(cat!=="All")list=list.filter(p=>p.category===cat);if(q)list=list.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));return list},[slug,q,cat]);return <><div className="page-hero"><p className="eyebrow">THE AARTI COLLECTIONS</p><h1>{title}</h1><p>Discover considered designs, enduring details and pieces to treasure for years to come.</p></div><section className="page-body"><div className="collection-tools"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search this collection…"/><div className="filters"><select value={cat} onChange={e=>setCat(e.target.value)}><option>All</option>{["Gold","Diamond","Silver","Bridal","Men's"].map(x=><option key={x}>{x}</option>)}</select></div></div><p className="muted">{data.length} pieces to discover</p>{data.length?<div className="product-grid">{data.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty-state"><h2>No pieces found</h2><p>Try a different search or category.</p></div>}</section></>}
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CatalogueBrowser } from "@/components/catalogue/CatalogueBrowser";
+import { collections, type CollectionSlug } from "@/components/catalogue/catalogue-data";
+import { createPageMetadata } from "@/lib/seo";
+
+export function generateStaticParams() {
+  return Object.keys(collections).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  if (!Object.hasOwn(collections, slug)) return {};
+  const listing = collections[slug as CollectionSlug];
+  return createPageMetadata({
+    title: listing.seoTitle,
+    description: listing.seoDescription,
+    path: `/collections/${slug}`,
+    image: listing.image,
+    imageAlt: listing.imageAlt,
+  });
+}
+
+export default async function CollectionPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
+  if (!Object.hasOwn(collections, slug)) notFound();
+  const initialQuery = Array.isArray(query.q) ? query.q[0] : query.q ?? "";
+  return <CatalogueBrowser listing={collections[slug as CollectionSlug]} initialQuery={initialQuery} />;
+}

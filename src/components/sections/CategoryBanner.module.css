@@ -1,0 +1,8 @@
+﻿.root:global(.category-banner) { position: relative; display: flex; align-items: center; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; padding: clamp(26px, 7vw, 96px); background: var(--navy); color: #fff; }
+.root:global(.category-banner)::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(5,25,18,.82), rgba(5,25,18,.45) 55%, rgba(5,25,18,.08)); content: ""; }
+.root:global(.category-banner) > img { object-fit: cover; }
+.root :global(.category-banner-copy) { position: relative; z-index: 2; max-width: 520px; }
+.root :global(.category-banner-copy .eyebrow) { color: #ead09a; }
+.root :global(.category-banner-copy h2) { margin: 0 0 24px; color: #fff; font: 500 clamp(32px, 4vw, 52px)/1.08 var(--font-heading); }
+.root :global(.category-banner-copy .button-gold) { background: var(--gold); color: var(--navy); }
+@media (max-width: 780px) { .root:global(.category-banner) { min-height: 380px; aspect-ratio: 4 / 3; padding: 34px 7%; } .root :global(.category-banner-copy h2) { max-width: 440px; } }

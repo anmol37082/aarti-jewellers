@@ -1,3 +1,41 @@
-"use client";
-import {useState} from "react";import {Sparkles,ArrowUpRight} from "lucide-react";
-export default function DesignStudio(){const [metal,setMetal]=useState("Yellow gold");const [piece,setPiece]=useState("Ring");const [stone,setStone]=useState("Diamond");const [note,setNote]=useState("");return <><div className="page-hero"><p className="eyebrow">YOUR IDEA, YOUR SIGNATURE</p><h1>Design your jewellery</h1><p>Explore a few creative choices and shape the first thought of a piece that feels personal.</p></div><section className="page-body"><div className="contact-grid"><div className="contact-card"><p className="eyebrow">THE DESIGN STUDIO · CONCEPT PREVIEW</p><h2>Begin with a feeling</h2><label>Choose your piece</label><select value={piece} onChange={e=>setPiece(e.target.value)}><option>Ring</option><option>Necklace</option><option>Earrings</option><option>Bangle</option><option>Pendant</option></select><label>Metal preference</label><select value={metal} onChange={e=>setMetal(e.target.value)}><option>Yellow gold</option><option>White gold</option><option>Rose gold</option><option>Platinum</option></select><label>Gemstone</label><select value={stone} onChange={e=>setStone(e.target.value)}><option>Diamond</option><option>Emerald</option><option>Ruby</option><option>Pearl</option><option>Sapphire</option></select><label>Tell us a little more</label><textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="Occasion, inspiration, design details…" rows={4} style={{width:"100%",padding:12,border:"1px solid var(--line)",background:"transparent"}}/></div><div className="content-prose"><Sparkles size={28} color="#c49a50"/><h2>Your concept, at a glance</h2><p>Piece: <strong>{piece}</strong></p><p>Metal: <strong>{metal}</strong></p><p>Gemstone: <strong>{stone}</strong></p><p>{note||"Your inspiration notes will appear here as you add them."}</p><p>This is an interactive frontend concept only. It does not submit a design request or create a production-ready CAD preview.</p><a className="text-link" href="/contact">Discuss your idea with AARTI <ArrowUpRight size={15}/></a></div></div></section></>}
+import Image from "next/image";
+import Link from "next/link";
+import { DesignBriefForm } from "@/components/brand/DesignBriefForm";
+import styles from "@/components/brand/BrandPages.module.css";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Design Your Jewellery",
+  description: "Prepare a local custom jewellery design brief with your type, style, material and enquiry preferences.",
+  path: "/design-your-jewellery",
+  image: "/images/gold.webp",
+  imageAlt: "Gold jewellery imagery from the AARTI catalogue",
+});
+
+export default function DesignStudio() {
+  return (
+    <div className={styles.page}>
+      <section className={styles.intro}>
+        <div className={styles.introCopy}>
+          <p className={styles.eyebrow}>YOUR IDEA, YOUR SIGNATURE</p>
+          <h1>Design your jewellery</h1>
+          <p>Gather your preferences into a simple design brief. It can help you describe the piece you have in mind.</p>
+          <Link className={styles.textLink} href="/contact">Contact information</Link>
+        </div>
+        <div className={styles.image}><Image src="/images/gold.webp" alt="Gold jewellery imagery from the AARTI catalogue" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
+      </section>
+      <section className={styles.section}>
+        <div className={styles.formLayout}>
+          <DesignBriefForm />
+          <aside className={styles.noteCard}>
+            <p className={styles.eyebrow}>A FIRST THOUGHT</p>
+            <h2>Your brief stays yours</h2>
+            <p className={styles.note}>The selections below are preferences, not a confirmed specification or quote. Preparing a brief does not place an order or send a request.</p>
+            <p className={styles.note}>When verified contact details are available, you can share the copied brief with the business.</p>
+            <Link className={styles.textLink} href="/faqs">Read frequently asked questions</Link>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}

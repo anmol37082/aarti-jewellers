@@ -1,0 +1,54 @@
+.breadcrumbWrap { width: min(1280px, 90%); margin: 0 auto; padding: 24px 0 0; }
+.breadcrumbWrap :global(nav) { color: var(--muted); }
+.breadcrumbWrap :global(nav a:hover), .breadcrumbWrap :global(nav a:focus-visible) { color: var(--navy); }
+.productLayout { width: min(1200px, 90%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .88fr); align-items: center; gap: clamp(32px, 5vw, 72px); margin: 0 auto; padding: 22px 0 76px; }
+.productInfo { align-self: center; padding: 20px 0; }
+.eyebrow { margin: 0 0 16px; color: #9b7618; font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.eyebrow span { padding: 0 7px; }
+.productInfo h1 { max-width: 600px; margin: 0; color: var(--navy); font: 500 clamp(38px, 4.2vw, 58px)/1.04 var(--font-heading); letter-spacing: -.025em; }
+.productCode { display: inline-flex; gap: 5px; margin: 15px 0 20px; padding: 6px 9px; border: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+.productCode span { color: var(--charcoal); font-weight: 700; }
+.description { max-width: 550px; margin: 0; color: #5f625a; font-size: 14px; line-height: 1.9; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.primaryAction { min-height: 50px; border: 0; padding: 0 18px; cursor: pointer; font-size: 9px; letter-spacing: .1em; }
+.secondaryAction { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(8,45,34,.35); padding: 0 17px; color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.secondaryAction:hover, .secondaryAction:focus-visible { border-color: var(--gold); background: rgba(214,165,28,.08); }
+.enquiryNote { margin: 14px 0 0; color: var(--muted); font-size: 10px; }
+.summarySpecs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; border: 1px solid var(--line); background: rgba(255, 253, 248, .65); padding: 16px; }
+.summarySpecs div { display: grid; align-content: start; gap: 5px; }
+.summarySpecs span { color: var(--muted); font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+.summarySpecs strong { color: var(--navy); font-size: 11px; font-weight: 600; }
+.detailsSection { background: #f2eee6; padding: 74px 5%; }
+.detailsInner { width: min(1150px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 8vw, 110px); margin: 0 auto; }
+.sectionKicker { margin: 0 0 11px; color: #967217; font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.detailsInner h2, .recommendationSection h2 { margin: 0 0 19px; color: var(--navy); font: 500 clamp(27px, 3vw, 38px)/1.12 var(--font-heading); }
+.descriptionBlock > p:last-child { max-width: 520px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.specificationBlock dl { margin: 0; border-top: 1px solid #dcd5c8; }
+.specificationBlock dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 15px; border-bottom: 1px solid #dcd5c8; padding: 12px 0; }
+.specificationBlock dt { color: var(--muted); font-size: 11px; }
+.specificationBlock dd { margin: 0; color: var(--charcoal); font-size: 11px; font-weight: 600; }
+.recommendationSection { width: min(1280px, 90%); margin: 0 auto; padding: 75px 0 86px; }
+.recommendationSection + .recommendationSection { padding-top: 20px; }
+.recommendationSection h2 { margin-bottom: 26px; }
+.productGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px 18px; }
+@media (max-width: 1000px) {
+  .productLayout { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); gap: 32px; }
+  .productGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .breadcrumbWrap { padding-top: 16px; }
+  .productLayout { width: min(620px, 88%); grid-template-columns: 1fr; gap: 24px; padding-top: 16px; padding-bottom: 55px; }
+  .productInfo { padding: 8px 0; }
+  .productInfo h1 { font-size: 42px; }
+  .detailsSection { padding: 54px 6%; }
+  .detailsInner { grid-template-columns: 1fr; gap: 42px; }
+  .recommendationSection { padding: 57px 0 64px; }
+  .productGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 12px; }
+}
+@media (max-width: 420px) {
+  .productInfo h1 { font-size: 36px; }
+  .summarySpecs { gap: 8px; }
+  .summarySpecs strong { font-size: 10px; }
+  .primaryAction { flex: 1 1 100%; }
+  .secondaryAction { flex: 1 1 100%; }
+}

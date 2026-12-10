@@ -1,0 +1,73 @@
+.root {
+  padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 72px);
+  background: #f3eee4;
+}
+
+.content {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.content > :global(.eyebrow) {
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.content h2 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font: 500 var(--section-heading-size)/1.08 var(--font-heading);
+}
+
+.disclaimer {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  width: min(100%, 1120px);
+  margin: 36px auto 30px;
+}
+
+.review {
+  padding: clamp(22px, 3vw, 34px);
+  background: #fff;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+  color: #9b7410;
+}
+
+.review blockquote {
+  min-height: 84px;
+  margin: 18px 0;
+  color: var(--navy);
+  font: 400 19px/1.5 var(--font-heading);
+}
+
+.name {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .reviews {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .review blockquote {
+    min-height: 0;
+  }
+}
