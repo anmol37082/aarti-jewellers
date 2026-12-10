@@ -33,9 +33,7 @@ This is a frontend-only implementation. Catalogue entries, prices, testimonials 
 The supplied original 1080×1080 AARTI JEWELLERS logo is preserved at `public/brand/aarti-jewellers-original.png`. It is displayed without redrawing or altering the artwork.
 
 ## Typography & visual system
-- Cormorant Garamond: primary headings
-- Bodoni Moda: editorial/collection accents
-- Manrope: body, navigation, buttons and product UI
+- Bitstream Iowan Old Style: all site typography, loaded from `public/fonts`
 - Palette: Midnight Navy `#101E2D`, Antique Gold `#C49A50`, Ivory `#F5F0E7`, Charcoal `#252321`
 - Central responsive type scale and spacing tokens live in `src/app/globals.css`.
 

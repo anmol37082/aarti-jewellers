@@ -92,7 +92,7 @@
 .root :global(.shop-category-types-heading) {
   margin: 36px 0 14px;
   color: #8c6d20;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .2em;
   text-align: center;
@@ -113,7 +113,7 @@
   padding: 8px 13px;
   border: 1px solid rgba(8, 45, 34, .18);
   color: var(--navy);
-  font-size: 11px;
+  font-size: 16px;
   transition: border-color .2s ease, background .2s ease;
 }
 

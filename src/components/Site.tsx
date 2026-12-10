@@ -3,8 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
-import { products } from "@/data/products";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import styles from "./sections/SiteRefinements.module.css";
 
 const navigation = [
@@ -16,8 +15,6 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Shortcuts point to searches over actual product text; they do not claim
-// that unmodeled jewellery types have their own catalogue inventory.
 const menuGroups = [
   { title: "Rings", links: [{ label: "Meher Solitaire Ring", query: "Meher Solitaire Ring" }] },
   { title: "Earrings", links: [{ label: "Aaranya Gold Jhumkas", query: "Aaranya Gold Jhumkas" }, { label: "Ira Pearl Drop Earrings", query: "Ira Pearl Drop Earrings" }] },
@@ -34,53 +31,49 @@ const collections = [
   ["Best sellers", "/collections/best-sellers"],
 ];
 
-const searchSuggestions = Array.from(new Set(products.flatMap((product) => [
-  product.name, product.category, product.metal, product.purity, product.occasion,
-])));
-
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const closeMenus = () => { setMobileOpen(false); setMegaOpen(false); };
 
   useEffect(() => {
-    if (!mobileOpen && !megaOpen && !searchOpen) return;
+    let frame = 0;
+    const updateScrollState = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        setIsScrolled((current) => current ? window.scrollY > 24 : window.scrollY > 80);
+      });
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScrollState);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen && !megaOpen) return;
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setMobileOpen(false);
       setMegaOpen(false);
-      setSearchOpen(false);
     };
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [mobileOpen, megaOpen, searchOpen]);
-
-  const searchForm = (mobile = false) => (
-    <form className={mobile ? `${styles.anchor} search-strip` : "header-search"} action="/collections/all" role="search">
-      <Search size={16} aria-hidden="true" />
-      <input name="q" placeholder="Search jewellery" list="catalogue-search-suggestions" aria-label="Search jewellery by name, category, metal, purity, or occasion" />
-      {mobile && <button type="submit">Search <ArrowUpRight size={15} /></button>}
-    </form>
-  );
+  }, [mobileOpen, megaOpen]);
 
   return (
     <>
-      <div className={`${styles.anchor} announcement`} role="note">
-        <span>Discover jewellery for everyday moments and celebrations</span>
-      </div>
-      <header className={`${styles.anchor} header`}>
+      <header className={`${styles.anchor} ${isScrolled ? styles.scrolled : ""} header`}>
         <div className="header-main">
           <Link href="/" className="brand" aria-label="AARTI JEWELLERS home">
-            <Image src="/brand/logo.webp" alt="AARTI JEWELLERS" width={76} height={76} priority />
+            <Image src="/brand/logo.webp" alt="AARTI JEWELLERS" width={160} height={140} priority />
           </Link>
-          {searchForm()}
           <Link className="header-contact" href="/contact">Enquire with us <ArrowUpRight size={14} /></Link>
           <div className="header-actions">
-            <button className="mobile-search-button" aria-label="Search" aria-expanded={searchOpen} onClick={() => { setSearchOpen(!searchOpen); setMobileOpen(false); }}>
-              <Search size={18} />
-            </button>
-            <button className="menu-button" onClick={() => { setMobileOpen(!mobileOpen); setSearchOpen(false); }} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
+            <button className="menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}>
               {mobileOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
           </div>
@@ -105,11 +98,7 @@ export function Header() {
           </div>
         </div>}
       </header>
-      {searchOpen && searchForm(true)}
-      <datalist id="catalogue-search-suggestions">
-        {searchSuggestions.map((suggestion) => <option value={suggestion} key={suggestion} />)}
-      </datalist>
-      {mobileOpen && <nav className={`${styles.anchor} mobile-nav`} aria-label="Mobile navigation">
+      {mobileOpen && <nav className={`${styles.anchor} ${isScrolled ? styles.mobileNavScrolled : ""} mobile-nav`} aria-label="Mobile navigation">
         <Link onClick={closeMenus} href="/">Home</Link>
         <details>
           <summary>Jewellery</summary>

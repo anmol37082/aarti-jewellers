@@ -12,7 +12,7 @@
 
 .page :global(.journal-card) {
   min-width: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
   padding: 14px 14px 24px;
   border: 1px solid rgba(8, 45, 34, 0.08);
   border-radius: var(--journal-card-radius);
@@ -45,7 +45,7 @@
 
 .page :global(.journal-card small) {
   color: #a98110;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 
@@ -61,7 +61,7 @@
   margin-top: 0;
   margin-bottom: 20px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.75;
 }
 
@@ -72,7 +72,7 @@
   padding-bottom: 8px;
   border-bottom: 1px solid var(--gold);
   color: var(--navy);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

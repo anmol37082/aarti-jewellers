@@ -5,9 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import styles from "./ProductCard.module.css";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, showDetails = true, splitHover = false }: { product: Product; showDetails?: boolean; splitHover?: boolean }) {
   return (
-    <article className={`${styles.anchor} product-card`}>
+    <article className={`${styles.anchor} ${splitHover ? styles.splitHover : ""} product-card`}>
       <div className="product-photo">
         <Link className="product-image-link" href={`/product/${product.id}`} draggable={false}>
           <Image
@@ -18,6 +18,12 @@ export function ProductCard({ product }: { product: Product }) {
             draggable={false}
           />
         </Link>
+        {splitHover && (
+          <div className={styles.splitReveal} aria-hidden="true">
+              <Image src={product.image} alt="" fill sizes="(max-width:700px) 50vw, 25vw" className={styles.splitImage} draggable={false} />
+            <Image src="/brand/logo.webp" alt="" width={140} height={220} className={styles.splitLogo} />
+          </div>
+        )}
         {product.tag && <span className="product-tag">{product.tag}</span>}
       </div>
       <div className="product-meta">
@@ -25,9 +31,11 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${product.id}`} className="product-name">
           {product.name}
         </Link>
-        <Link href={`/product/${product.id}`} className={styles.detailsLink}>
-          View details <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
+        {showDetails && (
+          <Link href={`/product/${product.id}`} className={styles.detailsLink}>
+            View details <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </article>
   );

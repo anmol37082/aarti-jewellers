@@ -1,4 +1,7 @@
+"use client";
+
 import { Star } from "lucide-react";
+import { useEffect, useState } from "react";
 import styles from "./ReviewInvitation.module.css";
 
 const sampleReviews = [
@@ -16,6 +19,55 @@ const sampleReviews = [
   },
 ];
 
+function TypewriterReview({ name, text }: { name: string; text: string }) {
+  const [active, setActive] = useState(false);
+  const [visibleText, setVisibleText] = useState(text);
+
+  useEffect(() => {
+    if (!active) return;
+
+    const timer = window.setInterval(() => {
+      setVisibleText((current) => {
+        const next = text.slice(0, current.length + 1);
+        if (next.length === text.length) window.clearInterval(timer);
+        return next;
+      });
+    }, 24);
+
+    return () => window.clearInterval(timer);
+  }, [active, text]);
+
+  const startTyping = () => {
+    setVisibleText("");
+    setActive(true);
+  };
+
+  const stopTyping = () => {
+    setActive(false);
+    setVisibleText(text);
+  };
+
+  return (
+    <article
+      className={`${styles.review} ${active ? styles.typing : ""}`}
+      tabIndex={0}
+      onMouseEnter={startTyping}
+      onMouseLeave={stopTyping}
+      onFocus={startTyping}
+      onBlur={stopTyping}
+    >
+      <div className={styles.stars} role="img" aria-label="Sample five-star rating">
+        {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" aria-hidden="true" />)}
+      </div>
+      <blockquote aria-label={text}>
+        “{visibleText}<span className={styles.cursor} aria-hidden="true" />”
+        <span className={styles.screenReaderOnly}>{text}</span>
+      </blockquote>
+      <p className={styles.name}>{name}</p>
+    </article>
+  );
+}
+
 export function ReviewInvitation() {
   return (
     <section className={styles.root} aria-labelledby="review-invitation-title">
@@ -26,13 +78,7 @@ export function ReviewInvitation() {
       </div>
       <div className={styles.reviews}>
         {sampleReviews.map((review) => (
-          <article className={styles.review} key={review.name}>
-            <div className={styles.stars} role="img" aria-label="Sample five-star rating">
-              {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" aria-hidden="true" />)}
-            </div>
-            <blockquote>“{review.text}”</blockquote>
-            <p className={styles.name}>{review.name}</p>
-          </article>
+          <TypewriterReview key={review.name} name={review.name} text={review.text} />
         ))}
       </div>
     </section>

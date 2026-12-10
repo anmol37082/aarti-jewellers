@@ -110,7 +110,7 @@
     max-width: 520px;
     margin: 0;
     color: #f0ece5;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
   }
 .anchor :global(.page-body) {
@@ -135,7 +135,7 @@
   }
 .anchor :global(.content-prose p) {
     color: #625f56;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.9;
   }
 .anchor :global(.content-prose .text-link) {
@@ -210,7 +210,7 @@
 .anchor :global(.faq-item p) {
     margin: 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
   }
 .anchor :global(.legal-copy) {
@@ -236,7 +236,7 @@
 .anchor :global(.page-body > .muted) {
     margin: 0 0 18px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 15px;
   }
 @media (max-width: 780px) {
     .anchor :global(.page-hero) {
@@ -254,7 +254,7 @@
 @media (max-width: 780px) {
   
     .anchor :global(.page-hero > p:last-child) {
-      font-size: 13px;
+      font-size: 16px;
     }
   }
 @media (max-width: 780px) {

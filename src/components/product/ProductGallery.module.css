@@ -5,7 +5,7 @@
 .arrow { top: 50%; width: 42px; height: 42px; border-radius: 50%; transform: translateY(-50%); }
 .previous { left: 14px; }
 .next { right: 14px; }
-.counter { position: absolute; right: 14px; top: 14px; z-index: 2; background: rgba(251,248,239,.9); padding: 5px 9px; color: var(--navy); font-size: 10px; }
+.counter { position: absolute; right: 14px; top: 14px; z-index: 2; background: rgba(251,248,239,.9); padding: 5px 9px; color: var(--navy); font-size: 13px; }
 .thumbnails { display: flex; gap: 10px; overflow-x: auto; padding: 12px 1px 3px; }
 .thumbnails button { position: relative; flex: 0 0 78px; aspect-ratio: 1; overflow: hidden; border: 1px solid transparent; background: #e9e1d6; padding: 0; }
 .thumbnails button img { object-fit: cover; }
