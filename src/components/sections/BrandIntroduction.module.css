@@ -74,7 +74,7 @@
 @media (max-width: 700px) {
   .section { height: auto; padding: 50px 7% 58px; }
   .inner { position: relative; top: auto; grid-template-columns: 1fr; gap: 28px; width: 100%; height: auto; padding: 0; }
-  .image { height: auto; min-height: 0; aspect-ratio: 836 / 1881; }
+  .image { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .imageTrack { inset: 0; height: 100%; aspect-ratio: auto; }
   .imageTrack img { object-fit: cover; }
   .lens { display: none; }

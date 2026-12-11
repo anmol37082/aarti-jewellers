@@ -14,14 +14,17 @@
   width: min(1200px, 90%);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(360px, 0.88fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(32px, 5vw, 72px);
   margin: 0 auto;
   padding: 22px 0 76px;
 }
 .productInfo {
-  align-self: center;
+  align-self: start;
   padding: 20px 0;
+}
+.productLayout > :first-child {
+  margin-top: 48px;
 }
 .eyebrow {
   margin: 0 0 16px;

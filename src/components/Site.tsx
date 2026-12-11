@@ -64,6 +64,13 @@ export function Header() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [mobileOpen, megaOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [mobileOpen]);
+
   return (
     <>
       <header className={`${styles.anchor} ${isScrolled ? styles.scrolled : ""} header`}>
@@ -98,11 +105,14 @@ export function Header() {
           </div>
         </div>}
       </header>
-      {mobileOpen && <nav className={`${styles.anchor} ${isScrolled ? styles.mobileNavScrolled : ""} mobile-nav`} aria-label="Mobile navigation">
+      <div className={styles.headerSpacer} aria-hidden="true" />
+      {mobileOpen && <nav className={`${styles.anchor} ${styles.mobileDrawer} ${isScrolled ? styles.mobileNavScrolled : ""} mobile-nav`} aria-label="Mobile navigation">
         <Link onClick={closeMenus} href="/">Home</Link>
         <details>
           <summary>Jewellery</summary>
-          {menuGroups.flatMap((group) => group.links).map((item) => <Link onClick={closeMenus} key={item.label} href={`/collections/all?q=${encodeURIComponent(item.query)}`}>{item.label}</Link>)}
+          <div className="mobile-jewellery-links">
+            {menuGroups.flatMap((group) => group.links).map((item) => <Link onClick={closeMenus} key={item.label} href={`/collections/all?q=${encodeURIComponent(item.query)}`}>{item.label}</Link>)}
+          </div>
         </details>
         {navigation.slice(1).map((item) => <Link onClick={closeMenus} key={item.label} href={item.href}>{item.label}</Link>)}
         <div className="mobile-collection-links"><span>Explore collections</span>

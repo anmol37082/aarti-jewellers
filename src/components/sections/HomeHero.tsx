@@ -6,9 +6,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import styles from "./HomeHero.module.css";
 
 const slides = [
-  { image: "/images/hero1.webp", alt: "AARTI Jewellers featured campaign image one" },
-  { image: "/images/hero2.webp", alt: "AARTI Jewellers featured campaign image two" },
-  { image: "/images/hero3.webp", alt: "AARTI Jewellers featured campaign image three" },
+  { image: "/images/hero1.webp", mobileImage: "/images/hero1mob.webp", alt: "AARTI Jewellers featured campaign image one" },
+  { image: "/images/hero2.webp", mobileImage: "/images/hero2mob.webp", alt: "AARTI Jewellers featured campaign image two" },
+  { image: "/images/hero3.webp", mobileImage: "/images/hero3mob.webp", alt: "AARTI Jewellers featured campaign image three" },
 ];
 
 export function HomeHero() {
@@ -41,7 +41,10 @@ export function HomeHero() {
           key={item.image}
           aria-hidden={index !== activeSlide}
         >
-          <Image src={item.image} alt={index === activeSlide ? item.alt : ""} fill priority={index === 0} sizes="100vw" />
+          <picture>
+            <source media="(max-width: 780px)" srcSet={item.mobileImage} />
+            <Image src={item.image} alt={index === activeSlide ? item.alt : ""} fill priority={index === 0} sizes="100vw" />
+          </picture>
         </div>
       ))}
       <div className="hero-slider-controls" aria-label="Hero slides">

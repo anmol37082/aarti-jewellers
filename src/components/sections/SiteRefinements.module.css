@@ -452,12 +452,13 @@
 .anchor :global(.mega-menu-group a:hover),
 .anchor :global(.mega-menu-group a:focus-visible) { color: #9b7410; text-decoration: underline; text-underline-offset: 3px; }
 .anchor :global(.mega-menu-collections) { padding-left: 18px; border-left: 1px solid var(--line); }
-.anchor :global(.mobile-contact-link) { color: #8f6d12; font-weight: 700; }
-.anchor :global(.mobile-collection-links) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; padding: 14px 0; }
-.anchor :global(.mobile-collection-links span) { grid-column: 1 / -1; color: var(--muted); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
-.anchor :global(.mobile-nav details) { border-bottom: 1px solid var(--line); }
-.anchor :global(.mobile-nav summary) { padding: 13px 0; cursor: pointer; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
-.anchor :global(.mobile-nav details a) { display: block; padding: 9px 12px; border: 0; font-size: 14px; }
+.anchor:global(.mobile-nav) :global(.mobile-contact-link) { color: #8f6d12; font-weight: 700; }
+.anchor:global(.mobile-nav) :global(.mobile-collection-links) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; padding: 18px 0; }
+.anchor:global(.mobile-nav) :global(.mobile-collection-links span) { grid-column: 1 / -1; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.anchor:global(.mobile-nav) :global(.mobile-collection-links a) { display: block; padding: 8px 0; font-size: 13px; line-height: 1.35; }
+.anchor:global(.mobile-nav) :global(details) { width: 100%; border-bottom: 1px solid var(--line); }
+.anchor:global(.mobile-nav) :global(summary) { padding: 13px 0; cursor: pointer; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.anchor:global(.mobile-nav) :global(details a) { display: block; width: 100%; padding: 9px 12px; border: 0; font-size: 13px; line-height: 1.4; letter-spacing: .02em; text-transform: none; }
 .anchor :global(.search-strip) button { flex: 0 0 auto; }
 @media (max-width: 1050px) {
   .anchor :global(.header-contact) { display: none; }
@@ -473,10 +474,16 @@
 
 /* Center the large logo initially; on scroll it moves left as the header compacts. */
 .anchor:global(.header) {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
   height: 196px;
   overflow: visible;
   transition: height .42s cubic-bezier(.2,.7,.25,1);
 }
+.headerSpacer { height: 196px; }
 .anchor:global(.header) :global(.header-main) {
   position: absolute;
   inset: 0 0 52px;
@@ -526,6 +533,7 @@
 }
 .scrolled:global(.header) :global(.brand img) { transform: scale(.52); }
 .scrolled:global(.header) :global(.desktop-nav) {
+  z-index: 3;
   right: clamp(145px, 18vw, 230px);
   left: clamp(130px, 18vw, 220px);
   height: 72px;
@@ -535,18 +543,75 @@
 }
 .mobileNavScrolled:global(.mobile-nav) { top: 70px; max-height: calc(100dvh - 70px); }
 
+@keyframes mobileDrawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.anchor.mobileDrawer:global(.mobile-nav) {
+  position: fixed;
+  top: 70px;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: min(380px, 90vw);
+  height: calc(100dvh - 70px);
+  max-height: none;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding: 14px 22px 22px;
+  box-shadow: -18px 18px 36px rgba(8, 45, 34, .18);
+  animation: mobileDrawerIn .34s cubic-bezier(.22, 1, .36, 1) both;
+}
+
 @media (max-width: 780px) {
-  .anchor:global(.header) { height: 126px; }
-  .anchor:global(.header) :global(.header-main) { inset: 0; height: 100%; }
-  .anchor:global(.header) :global(.brand) { left: 50%; }
-  .anchor:global(.header) :global(.brand img) { width: 126px; height: 112px; }
+  .anchor:global(.header),
+  .scrolled:global(.header) { height: 70px; transition: none; }
+  .headerSpacer { height: 70px; }
+  .anchor:global(.header) :global(.header-main),
+  .scrolled:global(.header) :global(.header-main) { inset: 0; height: 100%; transition: none; }
+  .anchor:global(.header) :global(.brand),
+  .scrolled:global(.header) :global(.brand) { left: 4%; transform: translateY(-50%); transition: none; }
+  .anchor:global(.header) :global(.brand img),
+  .scrolled:global(.header) :global(.brand img) { width: 86px; height: 64px; transform: none; transition: none; }
   .anchor:global(.header) :global(.header-contact) { display: none; }
   .anchor:global(.header) :global(.header-actions) { position: absolute; top: 50%; right: 4%; display: flex; transform: translateY(-50%); }
-  .anchor:global(.header) :global(.header-actions button) { color: #f7f1e5; }
-  .anchor:global(.header) :global(.menu-button) { display: flex !important; }
-  .scrolled:global(.header) { height: 70px; }
-  .scrolled:global(.header) :global(.brand) { left: 4%; transform: translateY(-50%); }
-  .scrolled:global(.header) :global(.brand img) { transform: scale(.5); }
-  .anchor:global(.mobile-nav) { top: 126px; max-height: calc(100dvh - 126px); overflow-y: auto; }
+  .anchor:global(.header) :global(.menu-button) {
+    display: grid !important;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(242, 223, 185, .65);
+    border-radius: 50%;
+    background: rgba(5, 28, 19, .35);
+    color: #f7f1e5;
+  }
+  .anchor:global(.header) :global(.menu-button:focus-visible) { outline: 2px solid #f2dfb9; outline-offset: 3px; }
+  .anchor:global(.mobile-nav) { top: 70px; max-height: calc(100dvh - 70px); overflow-y: auto; }
   .mobileNavScrolled:global(.mobile-nav) { top: 70px; max-height: calc(100dvh - 70px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor.mobileDrawer:global(.mobile-nav) { animation: none; }
+}
+
+@media (max-width: 780px) {
+  .anchor:global(.mobile-nav) :global(details) { width: 100%; }
+  .anchor:global(.mobile-nav) :global(.mobile-jewellery-links) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    padding: 0 0 8px;
+  }
+  .anchor:global(.mobile-nav) :global(.mobile-jewellery-links a) {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: .02em;
+    text-transform: none;
+    white-space: normal;
+  }
 }

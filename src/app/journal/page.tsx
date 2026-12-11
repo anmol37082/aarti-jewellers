@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./journal.module.css";
 import { createPageMetadata } from "@/lib/seo";
+import { journalArticles } from "@/data/journal";
 
 export const metadata = createPageMetadata({
   title: "Jewellery Style Journal",
@@ -10,31 +11,6 @@ export const metadata = createPageMetadata({
   image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85",
   imageAlt: "Gold jewellery styled for everyday wear",
 });
-
-const stories = [
-  {
-    title: "Making everyday gold feel like your own",
-    tag: "STYLE NOTES",
-    description:
-      "A simple starting point for choosing gold pieces that fit your daily routine and personal style.",
-    image:
-      "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Gold jewellery styled for everyday wear",
-    link: "/collections/gold",
-    linkText: "Explore gold jewellery",
-  },
-  {
-    title: "What to notice in the details",
-    tag: "CRAFT & DETAIL",
-    description:
-      "Look closely at shape, finish and small design choices when you find a piece you love.",
-    image:
-      "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Close detail of a jewellery design",
-    link: "/craftsmanship",
-    linkText: "Explore craftsmanship",
-  },
-];
 
 export default function Journal() {
   return (
@@ -49,8 +25,8 @@ export default function Journal() {
       </div>
       <section className="page-body">
         <div className="journal-grid">
-          {stories.map((story) => (
-            <article className="journal-card" key={story.title}>
+          {journalArticles.map((story) => (
+            <article className="journal-card" key={story.slug}>
               <div className="journal-image">
                 <Image
                   src={story.image}
@@ -59,11 +35,11 @@ export default function Journal() {
                   sizes="(max-width: 700px) 100vw, 50vw"
                 />
               </div>
-              <small>{story.tag}</small>
+              <small>{story.category}</small>
               <h3>{story.title}</h3>
-              <p className="muted">{story.description}</p>
-              <Link href={story.link} className="text-link">
-                {story.linkText}
+              <p className="muted">{story.excerpt}</p>
+              <Link href={`/journal/${story.slug}`} className="text-link">
+                Read article
               </Link>
             </article>
           ))}
