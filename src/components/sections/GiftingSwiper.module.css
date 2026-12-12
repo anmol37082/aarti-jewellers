@@ -1,0 +1,148 @@
+.section {
+  padding: 84px clamp(24px, 5vw, 72px) 88px;
+}
+
+.section :global(.section-title) {
+  margin-bottom: 32px;
+}
+
+.section :global(.section-title .eyebrow) {
+  color: #967217;
+}
+
+.section :global(.section-title h2) {
+  color: var(--navy);
+  font: 500 var(--section-heading-size)/1.08 var(--font-heading);
+}
+
+.carousel {
+  width: min(420px, 86vw);
+  margin: 0 auto;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1122 / 1402;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo:active {
+  cursor: grabbing;
+}
+
+.photo:focus-visible {
+  outline: 2px solid #967217;
+  outline-offset: 4px;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("/images/gifting-arch-mask.png") center / 100% 100% no-repeat;
+  mask: url("/images/gifting-arch-mask.png") center / 100% 100% no-repeat;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(.22, .61, .36, 1), opacity 1.2s ease;
+  will-change: transform, opacity;
+}
+
+.slide :global(img) {
+  object-fit: cover;
+  object-position: center;
+}
+
+.slideActive {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slideLeft,
+.slideExitLeft {
+  transform: translateX(-100%);
+}
+
+.slideRight,
+.slideExitRight {
+  transform: translateX(100%);
+}
+
+.slideExitLeft,
+.slideExitRight {
+  opacity: 0;
+}
+
+.fixedFrame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
+
+.info {
+  min-height: 62px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.info b {
+  display: block;
+  color: var(--navy);
+  font: 500 26px/1.15 var(--font-heading);
+}
+
+.info span {
+  color: #967217;
+  font-size: 16px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(150, 114, 23, .3);
+  cursor: pointer;
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+.dotActive {
+  width: 22px;
+  background: #967217;
+}
+
+.dot:focus-visible {
+  outline: 2px solid #967217;
+  outline-offset: 3px;
+}
+
+@media (max-width: 780px) {
+  .section { padding: 58px 6% 62px; }
+  .section :global(.section-title) { margin-bottom: 24px; }
+  .info b { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .dot { transition: none; }
+}

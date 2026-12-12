@@ -23,7 +23,7 @@ export function ProductRail({
   copy?: string;
   href?: string;
 }) {
-  const isCloserLook = kicker === "A CLOSER LOOK";
+  const isCloserLook = kicker === "A CLOSER LOOK" || kicker === "JUST ADDED";
   const showProductDetails = !["FOR A MEANINGFUL MOMENT", "A CLOSER LOOK"].includes(kicker);
   const splitCardImages = kicker === "FOR A MEANINGFUL MOMENT";
   const isEditorialCollection = ["FOR THE CELEBRATION", "GOLD COLLECTION", "DIAMOND COLLECTION", "FOR A MEANINGFUL MOMENT"].includes(kicker);

@@ -27,18 +27,53 @@
   font-size: 16px;
 }
 
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
+.reviewsViewport {
   width: min(100%, 1120px);
   margin: 36px auto 30px;
+  overflow: hidden;
+}
+
+.reviews {
+  display: flex;
+  width: max-content;
+  animation: reviews-marquee 100s linear infinite;
+}
+
+.reviewsViewport:hover .reviews,
+.reviewsViewport:focus-within .reviews {
+  animation-play-state: paused;
+}
+
+.reviewSet {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(14px, 2vw, 24px);
+  padding-right: clamp(14px, 2vw, 24px);
 }
 
 .review {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 clamp(280px, 30vw, 340px);
+  height: 280px;
+  flex-direction: column;
   padding: clamp(22px, 3vw, 34px);
+  border-radius: 6px;
   background: #fff;
   cursor: text;
+  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+
+.review:hover,
+.review:focus-visible,
+.typing {
+  background: #082d22;
+  box-shadow: 0 14px 32px rgba(8, 45, 34, .16);
+}
+
+.review:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .stars {
@@ -48,10 +83,18 @@
 }
 
 .review blockquote {
-  min-height: 84px;
+  flex: 1;
+  min-height: 0;
   margin: 18px 0;
   color: var(--navy);
   font: 400 19px/1.5 var(--font-heading);
+  transition: color .35s ease;
+}
+
+.review:hover blockquote,
+.review:focus-visible blockquote,
+.typing blockquote {
+  color: #fff8e9;
 }
 
 .cursor {
@@ -85,6 +128,10 @@
   to { visibility: hidden; }
 }
 
+@keyframes reviews-marquee {
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
 }
@@ -95,15 +142,24 @@
   font-size: 16px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  transition: color .35s ease;
+}
+
+.review:hover .name,
+.review:focus-visible .name,
+.typing .name {
+  color: #e6d5ad;
 }
 
 @media (max-width: 780px) {
-  .reviews {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-  }
+  .reviewsViewport { width: 100%; }
+  .review { flex-basis: min(82vw, 340px); height: 260px; }
+}
 
-  .review blockquote {
-    min-height: 0;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .reviews { animation: none; }
+  .reviewsViewport { overflow-x: auto; }
+  .review,
+  .review blockquote,
+  .name { transition: none; }
 }

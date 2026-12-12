@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -11,16 +13,6 @@ const categories = [
   { name: "Silver", image: "/images/silver.webp", href: "/collections/silver", alt: "Silver jewellery collection" },
 ];
 
-const jewelleryTypes = [
-  { label: "Rings", href: "/jewellery/rings" },
-  { label: "Earrings", href: "/jewellery/earrings" },
-  { label: "Necklaces", href: "/jewellery/necklaces" },
-  { label: "Bangles", href: "/jewellery/bangles" },
-  { label: "Bracelets", href: "/jewellery/bracelets" },
-  { label: "Pendants", href: "/jewellery/pendants" },
-  { label: "Mangalsutra", href: "/jewellery/mangalsutra" },
-];
-
 export function CategoryTiles() {
   return (
     <section className={`${styles.root} shop-category-section`} aria-labelledby="shop-by-category-title">
@@ -31,12 +23,6 @@ export function CategoryTiles() {
             <Image src={category.image} alt={category.alt} fill sizes="(max-width: 700px) 50vw, 25vw" />
             <div className="shop-category-label shop-category-label--overlay"><h3>{category.name}</h3><ArrowUpRight size={17} aria-hidden="true" /></div>
           </div>
-        </Link>)}
-      </div>
-      <div className="shop-category-types-heading"><span>JEWELLERY TYPES</span></div>
-      <div className="shop-category-types-list">
-        {jewelleryTypes.map((item) => <Link href={item.href} key={item.label}>
-          <span>{item.label}</span><ArrowUpRight size={14} aria-hidden="true" />
         </Link>)}
       </div>
     </section>

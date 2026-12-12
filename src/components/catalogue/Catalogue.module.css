@@ -18,7 +18,15 @@
 .hero h1 { max-width: 700px; margin: 0 0 13px; color: #fff; font: 500 clamp(38px, 5vw, 64px)/1.02 var(--font-heading); }
 .description { max-width: 570px; margin: 0; color: #eee8dc; font-size: 17px; line-height: 1.8; }
 .catalogue { width: min(1320px, 90%); margin: 0 auto; padding: 52px 0 100px; }
+.categoryBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 30px; }
+.categoryBar button, .typeBar button { min-height: 42px; border: 1px solid rgba(8,45,34,.2); background: transparent; color: var(--navy); padding: 0 16px; cursor: pointer; font: inherit; font-size: 14px; transition: border-color .2s ease, background .2s ease; }
+.categoryBar button:hover, .categoryBar button:focus-visible, .categoryBar .activeCategory, .typeBar button:hover, .typeBar button:focus-visible, .typeBar .activeCategory { border-color: var(--gold); background: rgba(214,165,28,.09); }
+.categoryBar button { border: 0; font-size: 16px; font-weight: 600; }
+.categoryBar button:hover, .categoryBar button:focus-visible, .categoryBar .activeCategory { border-color: transparent; }
+.categoryBar .filterGroupLabel { font-weight: 700; }
 .searchRow { display: flex; align-items: end; gap: 16px; margin-bottom: 22px; }
+.typeBar { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 10px; padding-left: 14px; border-left: 2px solid rgba(214,165,28,.55); }
+.filterGroupLabel { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .searchField { flex: 1; min-width: 160px; }
 .searchField input, .sortField select, .filterField select { width: 100%; min-height: 45px; border: 1px solid rgba(8,45,34,.2); border-radius: 0; background: transparent; color: var(--charcoal); padding: 0 13px; font: inherit; font-size: 15px; }
 .searchField input:focus-visible, .sortField select:focus-visible, .filterField select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -55,6 +63,7 @@
   .heroContent { width: 88%; padding: 45px 0 50px; }
   .catalogue { width: 90%; padding: 38px 0 70px; }
   .searchRow { align-items: stretch; flex-wrap: wrap; }
+  .typeBar { flex-basis: 100%; }
   .searchField { flex-basis: 100%; }
   .sortField { flex: 1; width: auto; }
   .mobileFilterButton { display: inline-flex; }
