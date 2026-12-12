@@ -1,0 +1,62 @@
+.root {
+  width: 100%;
+  padding: clamp(12px, 1.6vw, 22px) 5.5%;
+  background: #082d22;
+  color: #e8d1a2;
+}
+
+.viewport { width: 100%; overflow: hidden; }
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: benefits-marquee 38s linear infinite;
+}
+
+.root:hover .track { animation-play-state: paused; }
+
+.list {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+  margin: 0;
+  padding: 0 clamp(18px, 2.5vw, 38px) 0 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 0 0 clamp(180px, 20vw, 260px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #e8d1a2;
+  text-align: center;
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .root { padding: 14px 6%; }
+  .list { gap: 28px; padding-right: 28px; }
+  .item { flex-basis: 168px; }
+  .item { gap: 10px; font-size: 14px; }
+  .icon { width: 42px; height: 42px; }
+}
+
+@keyframes benefits-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

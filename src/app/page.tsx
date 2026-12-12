@@ -3,6 +3,7 @@ import { CategoryTiles, ProductRail, StoryBand } from "@/components/Sections";
 import { JewelleryGallery } from "@/components/sections/JewelleryGallery";
 import { GiftingSwiper } from "@/components/sections/GiftingSwiper";
 import { HomeHero } from "@/components/sections/HomeHero";
+import { HomeBenefits } from "@/components/sections/HomeBenefits";
 import { CategoryBanner } from "@/components/sections/CategoryBanner";
 import { BrandIntroduction } from "@/components/sections/BrandIntroduction";
 import { JournalTeaser } from "@/components/sections/JournalTeaser";
@@ -43,6 +44,7 @@ export default function Home() {
       {websiteSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />}
       <HomeHero />
       <BrandIntroduction />
+      <HomeBenefits />
       <CategoryTiles />
       <ProductRail title="New arrivals" kicker="JUST ADDED" items={newArrivals.length ? newArrivals : products.slice(0, 4)} copy="Recently added pieces from the AARTI catalogue." href="/collections/new-arrivals" />
       {trendingProducts.length > 0 && <ProductRail title="Trending jewellery" kicker="IN FOCUS" items={trendingProducts} copy="Pieces marked as trending in the AARTI catalogue." />}
