@@ -160,6 +160,8 @@
   .section { padding: 58px 6% 62px; }
   .section :global(.section-title) { margin-bottom: 24px; }
   .showcase { grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: center; }
+  .carousel { order: 1; }
+  .quote { order: 2; }
   .quote { max-width: 520px; text-align: center; }
   .quote h3, .quote p { margin-inline: auto; }
   .quoteMark { height: 42px; font-size: 68px; }
