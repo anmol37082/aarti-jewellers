@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { categories, collections } from "@/components/catalogue/catalogue-data";
-import { products } from "@/data/products";
 import { absoluteSiteUrl, siteOrigin } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     ...Object.keys(categories).map((slug) => `/jewellery/${slug}`),
     ...Object.keys(collections).map((slug) => `/collections/${slug}`),
-    ...products.map((product) => `/product/${product.id}`),
   ];
 
   return paths.flatMap((path) => {

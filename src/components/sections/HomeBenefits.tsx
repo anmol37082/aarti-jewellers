@@ -11,7 +11,7 @@ const benefits = [
 
 export function HomeBenefits() {
   return (
-    <section className={styles.root} aria-label="AARTI jewellery assurances">
+    <section className={`${styles.root} home-benefits`} aria-label="AARTI jewellery assurances">
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[0, 1].map((copy) => (

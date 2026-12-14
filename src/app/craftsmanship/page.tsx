@@ -7,7 +7,7 @@ export const metadata = createPageMetadata({
   title: "Jewellery Craftsmanship & Design Details",
   description: "Explore a visual guide to noticing silhouette, proportion, material and occasion in the AARTI jewellery catalogue.",
   path: "/craftsmanship",
-  image: "/images/bridal.webp",
+  image: "/images/allpageshero.webp",
   imageAlt: "Jewellery detail imagery from the AARTI catalogue",
 });
 
@@ -22,7 +22,7 @@ export default function Craftsmanship() {
           <Link className={styles.textLink} href="/collections/all">Discover jewellery</Link>
         </div>
         <div>
-          <div className={styles.image}><Image src="/images/bridal.webp" alt="Jewellery detail imagery from the AARTI catalogue" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
+          <div className={styles.image}><Image src="/images/allpageshero.webp" alt="AARTI Jewellers jewellery detail imagery" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
           <p className={styles.imageCaption}>Design imagery from the current catalogue.</p>
         </div>
       </section>

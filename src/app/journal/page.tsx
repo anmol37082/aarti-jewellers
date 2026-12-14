@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({
 export default function Journal() {
   return (
     <div className={styles.page}>
-      <div className="page-hero">
+      <div className="page-hero hero-image-2">
         <p className="eyebrow">STYLE &amp; DETAIL</p>
         <h1>Ideas to wear your way</h1>
         <p>

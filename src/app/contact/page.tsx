@@ -23,26 +23,25 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
 
   return (
     <div className={styles.page}>
-      <section className={`page-hero ${styles.contactHero}`}>
-        <p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
-        <h1>A conversation begins here</h1>
-        <p>Prepare an enquiry about a design or share a question with the AARTI team.</p>
+      <section className={`page-hero hero-image-4 ${styles.contactHero}`}>
+        <p className="eyebrow">A PERSONAL NOTE IS ALWAYS WELCOME</p>
+        <h1>Let’s start with what inspires you.</h1>
+        <p>Tell us about a design, an occasion or an idea you would like to explore.</p>
       </section>
-      <section className="page-body">
+      <section className={`page-body ${styles.contactBody}`}>
         {hasProductEnquiry && <div className={styles.productDraft}><EnquiryDraft product={product!} code={code!} url={url!} /></div>}
-        <div className={styles.formLayout}>
+        <div className={styles.contactLayout}>
           <ContactEnquiryForm />
-          <aside className={styles.noteCard}>
+          <aside className={styles.contactInfo}>
             <p className={styles.eyebrow}>AARTI JEWELLERS · HERE TO HELP</p>
-            <h2>Let’s find the right piece for you.</h2>
-            <p className={styles.note}>Share what you have in mind and prepare a personal enquiry draft. You can include a product question, a design idea or anything else you would like to ask.</p>
+            <h2>A note, an idea, or a question.</h2>
             <div className={styles.contactTopics}>
               <div><Gem size={19} aria-hidden="true" /><span><strong>Product details</strong><small>Ask about a piece in the catalogue</small></span></div>
               <div><Sparkles size={19} aria-hidden="true" /><span><strong>Design inspiration</strong><small>Share an idea or occasion</small></span></div>
               <div><MessageCircle size={19} aria-hidden="true" /><span><strong>General questions</strong><small>Tell us what you would like to know</small></span></div>
             </div>
-            <p className={styles.contactNotice}>Your details stay in this browser until you choose to copy the prepared draft. Nothing is sent from this form.</p>
-            <Link className={styles.textLink} href="/collections/all">Explore the collections <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <p className={styles.contactNotice}>Your details stay in this browser. The form prepares a draft; it does not send it.</p>
+            <Link className={styles.textLink} href="/collections/all">Browse collections <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </aside>
         </div>
       </section>

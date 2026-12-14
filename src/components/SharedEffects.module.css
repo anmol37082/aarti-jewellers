@@ -42,7 +42,7 @@
 .anchor :global(.button-gold:hover) {
     background: #124634;
   }
-.anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment)) {
+.anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment):not(.home-benefits)) {
   padding-block: clamp(42px, 4.5vw, 62px);
 }
 
@@ -70,7 +70,7 @@
 }
 
 @media (max-width: 780px) {
-  .anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment)) {
+  .anchor :global(section:not(.hero):not(.shop-category-section):not(.category-banner):not(.closer-look-section):not(.story-band):not(.appointment):not(.home-benefits)) {
     padding-block: 40px;
   }
 

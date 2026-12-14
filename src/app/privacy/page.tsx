@@ -9,7 +9,7 @@ export const metadata = createPageMetadata({
 
 export default function Privacy() {
   return <>
-    <div className="page-hero"><p className="eyebrow">YOUR TRUST MATTERS</p><h1>Privacy policy</h1><p>Privacy information for the AARTI JEWELLERS website.</p></div>
+    <div className="page-hero hero-image-3"><p className="eyebrow">YOUR TRUST MATTERS</p><h1>Privacy policy</h1><p>Privacy information for the AARTI JEWELLERS website.</p></div>
     <section className="page-body"><article className={`${styles.section} ${styles.prose}`}>
       <div className={styles.legalNotice}><strong>Draft notice:</strong> This prototype notice is not a legally reviewed privacy policy. Business and legal review is required before publication.</div>
       <section className={styles.legalSection}><h2>Current enquiry experience</h2><p>The general contact form and design brief are prepared in the visitor’s browser and are not posted as form submissions. The product enquiry action navigates to the Contact page with the product name, code and page URL in query parameters. Those values are part of the page request and may appear in browser history or server logs. Copying a draft uses the browser clipboard only when the visitor chooses that action.</p></section>

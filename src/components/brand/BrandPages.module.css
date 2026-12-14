@@ -17,6 +17,26 @@
 .textLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; border-bottom: 1px solid var(--gold); color: var(--navy); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .section { width: min(1080px, 88%); margin: 0 auto; padding: 76px 0; }
 .sectionIntro { max-width: 680px; margin-bottom: 32px; }
+.storyProfile { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(36px, 8vw, 100px); padding: 76px max(6%, calc((100% - 1120px)/2)); background: #f2eee6; }
+.profileLogo { display: grid; min-height: 270px; place-items: center; padding: 30px; background: var(--ivory); }
+.profileLogo img { width: min(100%, 190px); height: auto; object-fit: contain; }
+.profileCopy { max-width: 690px; }
+.profileCopy h2, .momentsIntro h2, .storyNext h2 { margin: 0 0 16px; color: var(--navy); font: 500 clamp(29px, 3.4vw, 42px)/1.12 var(--font-heading); }
+.profileCopy > p:last-child, .momentsIntro > p:last-child, .momentCard p, .storyNext > div:first-child > p:last-child { color: var(--muted); font-size: 16px; line-height: 1.8; }
+.moments { width: min(1120px, 88%); margin: 0 auto; padding: 88px 0 96px; }
+.momentsIntro { max-width: 680px; margin-bottom: 36px; }
+.momentGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.momentCard { display: flex; min-height: 260px; flex-direction: column; align-items: flex-start; padding: 27px; border: 1px solid rgba(8,45,34,.13); background: #fffdf8; }
+.momentCard > span { margin-bottom: 22px; color: #967217; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+.momentCard h3 { margin: 0 0 8px; color: var(--navy); font: 500 24px/1.2 var(--font-heading); }
+.momentCard p { margin: 0 0 12px; font-size: 15px; }
+.momentCard .textLink { margin-top: auto; font-size: 11px; letter-spacing: .1em; }
+.storyNext { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 56px max(6%, calc((100% - 1120px)/2)); background: var(--navy); }
+.storyNext h2 { margin-bottom: 8px; color: #fff; }
+.storyNext > div:first-child > p:last-child { max-width: 540px; margin: 0; color: #d3cec4; }
+.storyNext .eyebrow { color: #e9cf78; }
+.storyNextLinks { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.storyNextLinks .textLink { color: #fff; white-space: nowrap; }
 .craftGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
 .craftCard { min-height: 170px; padding: 25px; border: 1px solid rgba(8,45,34,.12); background: rgba(255,253,248,.72); }
 .craftCard h3 { margin: 0 0 8px; color: var(--navy); font: 500 23px/1.2 var(--font-heading); }
@@ -76,14 +96,50 @@
 .contactTopics small { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .contactNotice { margin: 0; padding: 12px 14px; background: rgba(255,253,248,.68); color: var(--muted); font-size: 13px; line-height: 1.7; }
 .noteCard .textLink { gap: 9px; }
+.contactBody { padding-block: 44px 58px; }
+.contactLayout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: start; gap: clamp(20px, 3vw, 36px); width: min(1100px, 100%); margin: 0 auto; }
+.contactForm { padding: clamp(26px, 3.5vw, 42px); border-color: rgba(8,45,34,.08); background: #fffdf8; box-shadow: 0 20px 60px rgba(8,45,34,.07); }
+.contactForm > .eyebrow { margin-bottom: 10px; }
+.contactForm h2 { margin-bottom: 8px; }
+.contactForm .formIntro { margin-bottom: 22px; }
+.contactFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.contactFields .field { margin-bottom: 14px; }
+.contactMessage { grid-column: 1 / -1; }
+.contactMessage textarea { min-height: 105px; }
+.contactInfo { position: relative; min-height: 100%; overflow: hidden; padding: clamp(30px, 3.4vw, 44px); border: 0; background: radial-gradient(ellipse at 100% 0%, rgba(214,165,28,.2), transparent 44%), var(--navy); color: #f7f1e5; }
+.contactInfo::before { position: absolute; top: -78px; right: -94px; width: 250px; height: 250px; border: 1px solid rgba(233,207,120,.32); border-radius: 50%; content: ""; pointer-events: none; }
+.contactInfo::after { position: absolute; top: -48px; right: -64px; width: 190px; height: 190px; border: 1px solid rgba(233,207,120,.2); border-radius: 50%; content: ""; pointer-events: none; }
+.contactInfo > * { position: relative; z-index: 1; }
+.contactInfo > .eyebrow { margin-bottom: 15px; color: #e9cf78; font-size: 12px; }
+.contactInfo h2 { max-width: 340px; margin: 0 0 12px; color: #fffdf8; font: 500 clamp(30px, 2.8vw, 38px)/1.12 var(--font-heading); }
+.contactInfo > .note { margin: 0; font-size: 14px; line-height: 1.65; }
+.contactInfo .contactTopics { margin: 24px 0 20px; border-color: rgba(255,253,248,.2); }
+.contactInfo .contactTopics > div { gap: 14px; padding: 16px 0; border-color: rgba(255,253,248,.2); }
+.contactInfo .contactTopics > div > svg { width: 19px; height: 19px; flex: 0 0 auto; color: #e9cf78; }
+.contactInfo .contactTopics strong { color: #fffdf8; font-size: 15px; }
+.contactInfo .contactTopics small { color: #d7d8cf; font-size: 14px; }
+.contactInfo .contactNotice { border-left: 2px solid #d6a51c; padding: 12px 14px; background: rgba(255,253,248,.08); color: #e4e1d8; font-size: 13px; }
+.contactInfo .textLink { min-height: 40px; margin-top: 14px; border-color: #d6a51c; color: #fffdf8; font-size: 12px; }
 @media (max-width: 780px) {
   .intro { grid-template-columns: 1fr; width: 88%; padding: 58px 0 64px; gap: 26px; }
   .image { min-height: 300px; }
   .story { grid-template-columns: 1fr; padding: 55px 7%; gap: 28px; }
   .storyLogo { min-height: 190px; }
+  .storyProfile { grid-template-columns: 1fr; padding: 52px 7%; gap: 28px; }
+  .profileLogo { min-height: 190px; }
+  .moments { padding: 60px 0 68px; }
+  .momentGrid { grid-template-columns: 1fr; gap: 12px; }
+  .momentCard { min-height: 0; padding: 23px; }
+  .momentCard > span { margin-bottom: 14px; }
+  .storyNext { align-items: flex-start; flex-direction: column; padding: 44px 7%; }
   .section { padding: 56px 0; }
   .formLayout { grid-template-columns: 1fr; gap: 18px; }
+  .contactLayout { grid-template-columns: 1fr; gap: 16px; }
+  .contactFields { grid-template-columns: 1fr; }
+  .contactMessage { grid-column: auto; }
+  .contactInfo { padding: 22px; }
   .contactHero { padding-inline: 7%; }
   .contactHero::after { right: -230px; bottom: -250px; }
+  .contactBody { padding-block: 32px 46px; }
   .craftGrid { grid-template-columns: 1fr; }
 }

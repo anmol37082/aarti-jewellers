@@ -24,13 +24,16 @@ export function ContactEnquiryForm() {
   }
 
   return (
-    <form className={styles.formCard} onSubmit={prepareDraft}>
-      <h2>Write to us</h2>
-      <p className={styles.formIntro}>Prepare an enquiry draft to share using your preferred contact method. This form does not send your details to a server.</p>
-      <div className={styles.field}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} /></div>
-      <div className={styles.field}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
-      <div className={styles.field}><label htmlFor="contact-topic">What can we help with?</label><select id="contact-topic" name="topic" defaultValue="Product enquiry"><option>Product enquiry</option><option>Design inspiration</option><option>Wedding or occasion</option><option>General question</option></select></div>
-      <div className={styles.field}><label htmlFor="contact-message">Enquiry</label><textarea id="contact-message" name="message" required minLength={5} maxLength={2000} /></div>
+    <form className={`${styles.formCard} ${styles.contactForm}`} onSubmit={prepareDraft}>
+      <p className={styles.eyebrow}>SEND AN ENQUIRY</p>
+      <h2>What would you like to know?</h2>
+      <p className={styles.formIntro}>Fill in the details below to prepare a message you can copy and share.</p>
+      <div className={styles.contactFields}>
+        <div className={styles.field}><label htmlFor="contact-name">Your name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} /></div>
+        <div className={styles.field}><label htmlFor="contact-email">Email address</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div>
+        <div className={styles.field}><label htmlFor="contact-topic">Enquiry type</label><select id="contact-topic" name="topic" defaultValue="Product enquiry"><option>Product enquiry</option><option>Design inspiration</option><option>Wedding or occasion</option><option>General question</option></select></div>
+        <div className={`${styles.field} ${styles.contactMessage}`}><label htmlFor="contact-message">Your message</label><textarea id="contact-message" name="message" required minLength={5} maxLength={2000} /></div>
+      </div>
       <button className={styles.button} type="submit">Prepare enquiry draft</button>
       {draft && <div className={styles.draft} aria-label="Enquiry draft"><pre>{draft}</pre><button className={styles.copyButton} type="button" onClick={copyDraft}>Copy draft</button></div>}
       <p className={styles.status} role="status" aria-live="polite">{status}</p>

@@ -37,7 +37,7 @@ const groups = [
 export default function FAQs() {
   return (
     <>
-      <div className="page-hero"><p className="eyebrow">HERE TO HELP</p><h1>Frequently asked questions</h1><p>Helpful details about exploring AARTI jewellery and using this catalogue.</p></div>
+      <div className="page-hero hero-image-1"><p className="eyebrow">HERE TO HELP</p><h1>Frequently asked questions</h1><p>Helpful details about exploring AARTI jewellery and using this catalogue.</p></div>
       <section className="page-body">
         <div className={styles.section} style={{ paddingTop: 0 }}>
           <p className={styles.note}>Open a question to read its answer. Use Tab to reach each question and Enter or Space to expand it.</p>

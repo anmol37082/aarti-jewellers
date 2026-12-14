@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
   title: "Design Your Jewellery",
   description: "Prepare a local custom jewellery design brief with your type, style, material and enquiry preferences.",
   path: "/design-your-jewellery",
-  image: "/images/gold.webp",
+  image: "/images/hero.webp",
   imageAlt: "Gold jewellery imagery from the AARTI catalogue",
 });
 
@@ -22,7 +22,7 @@ export default function DesignStudio() {
           <p>Gather your preferences into a simple design brief. It can help you describe the piece you have in mind.</p>
           <Link className={styles.textLink} href="/contact">Contact information</Link>
         </div>
-        <div className={styles.image}><Image src="/images/gold.webp" alt="Gold jewellery imagery from the AARTI catalogue" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
+          <div className={styles.image}><Image src="/images/hero.webp" alt="AARTI Jewellers design inspiration" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
       </section>
       <section className={styles.section}>
         <div className={styles.formLayout}>

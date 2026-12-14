@@ -9,6 +9,7 @@ const slides = [
   { image: "/images/hero1.webp", mobileImage: "/images/hero1mob.webp", alt: "AARTI Jewellers featured campaign image one" },
   { image: "/images/hero2.webp", mobileImage: "/images/hero2mob.webp", alt: "AARTI Jewellers featured campaign image two" },
   { image: "/images/hero3.webp", mobileImage: "/images/hero3mob.webp", alt: "AARTI Jewellers featured campaign image three" },
+  { image: "/images/hero4.webp", alt: "AARTI Jewellers featured campaign image four" },
 ];
 
 export function HomeHero() {
@@ -42,7 +43,7 @@ export function HomeHero() {
           aria-hidden={index !== activeSlide}
         >
           <picture>
-            <source media="(max-width: 780px)" srcSet={item.mobileImage} />
+            {item.mobileImage && <source media="(max-width: 780px)" srcSet={item.mobileImage} />}
             <Image src={item.image} alt={index === activeSlide ? item.alt : ""} fill priority={index === 0} sizes="100vw" />
           </picture>
         </div>

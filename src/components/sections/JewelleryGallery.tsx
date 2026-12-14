@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { products } from "@/data/products";
@@ -45,16 +44,9 @@ export function JewelleryGallery() {
       </div>
       <div className={styles.gallery} aria-label={selectedType ? `${selectedType} designs` : "Featured jewellery designs"} aria-live="polite">
         {galleryProducts.map((product) => (
-          <Link href={`/product/${product.id}`} className={styles.galleryItem} key={product.id} aria-label={`View ${product.name}`}>
-            <span className={styles.galleryFlip}>
-              <span className={styles.galleryFront}>
-                <Image src={product.image} alt={product.name} fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 12.5vw" />
-              </span>
-              <span className={styles.galleryBack} aria-hidden="true">
-                <Image src="/brand/logo.webp" alt="" fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 12.5vw" />
-              </span>
-            </span>
-          </Link>
+          <div className={styles.galleryItem} key={product.id}>
+            <Image src={product.image} alt={product.name} fill sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 12.5vw" />
+          </div>
         ))}
       </div>
       {galleryProducts.length === 0 && <p className={styles.emptyGallery}>Is type ke designs abhi catalogue mein available nahi hain.</p>}

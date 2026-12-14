@@ -8,13 +8,14 @@ import { CategoryBanner } from "@/components/sections/CategoryBanner";
 import { BrandIntroduction } from "@/components/sections/BrandIntroduction";
 import { JournalTeaser } from "@/components/sections/JournalTeaser";
 import { ReviewInvitation } from "@/components/sections/ReviewInvitation";
+import { HomeEnquiryPopup } from "@/components/sections/HomeEnquiryPopup";
 import { createPageMetadata, siteOrigin } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Jewellery for your moments",
   description: "Explore the gold, diamond, silver and bridal jewellery designs currently represented in the AARTI JEWELLERS catalogue.",
   path: "/",
-  image: "/images/hero.webp",
+  image: "/images/hero1.webp",
   imageAlt: "AARTI jewellery campaign image",
 });
 
@@ -55,6 +56,7 @@ export default function Home() {
       <GiftingSwiper items={bridalProducts} />
       <ReviewInvitation />
       <JournalTeaser />
+      <HomeEnquiryPopup />
     </>
   );
 }

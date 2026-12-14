@@ -24,7 +24,6 @@ export function ProductRail({
   href?: string;
 }) {
   const isCloserLook = kicker === "A CLOSER LOOK" || kicker === "JUST ADDED";
-  const showProductDetails = !["FOR A MEANINGFUL MOMENT", "A CLOSER LOOK"].includes(kicker);
   const splitCardImages = kicker === "FOR A MEANINGFUL MOMENT";
   const isEditorialCollection = ["FOR THE CELEBRATION", "GOLD COLLECTION", "DIAMOND COLLECTION", "FOR A MEANINGFUL MOMENT"].includes(kicker);
   const featuredProducts = items ?? products.slice(0, 4);
@@ -112,7 +111,7 @@ export function ProductRail({
             >
               {featuredProducts.map((product) => (
                 <div className="closer-look-slide" key={product.id}>
-                  <ProductCard product={product} showDetails={showProductDetails} splitHover={splitCardImages} />
+                  <ProductCard product={product} splitHover={splitCardImages} />
                 </div>
               ))}
             </div>
@@ -150,7 +149,7 @@ export function ProductRail({
         ) : (
           <div className="product-grid">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} showDetails={showProductDetails} splitHover={splitCardImages} />
+              <ProductCard key={product.id} product={product} splitHover={splitCardImages} />
             ))}
           </div>
         )}

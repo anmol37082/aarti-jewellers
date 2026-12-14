@@ -95,6 +95,18 @@
     color: #fff;
     text-align: left;
   }
+.anchor :global(.page-hero.hero-image-1) {
+  background-image: linear-gradient(90deg, rgba(5,25,18,.86), rgba(5,25,18,.58) 52%, rgba(5,25,18,.18)), url("/images/hero.webp");
+}
+.anchor :global(.page-hero.hero-image-2) {
+  background-image: linear-gradient(90deg, rgba(5,25,18,.86), rgba(5,25,18,.58) 52%, rgba(5,25,18,.18)), url("/images/allpageshero.webp");
+}
+.anchor :global(.page-hero.hero-image-3) {
+  background-image: linear-gradient(90deg, rgba(5,25,18,.86), rgba(5,25,18,.58) 52%, rgba(5,25,18,.18)), url("/images/hero.webp");
+}
+.anchor :global(.page-hero.hero-image-4) {
+  background-image: linear-gradient(90deg, rgba(5,25,18,.86), rgba(5,25,18,.58) 52%, rgba(5,25,18,.18)), url("/images/allpageshero.webp");
+}
 .anchor :global(.page-hero .eyebrow) {
     margin-bottom: 14px;
     color: #ead09a;
