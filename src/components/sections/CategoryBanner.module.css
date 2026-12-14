@@ -12,3 +12,4 @@
 .mag.near::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .mag { transition: none; will-change: auto; } }
 @media (max-width: 780px) { .root:global(.category-banner) { min-height: 380px; aspect-ratio: 4 / 3; padding: 34px 7%; } .root :global(.category-banner-copy h2) { max-width: 440px; } }
+@media (max-width: 700px) { .mag { min-height: 42px; padding: .65rem 1.25rem; gap: 7px; font-size: 13px; } }

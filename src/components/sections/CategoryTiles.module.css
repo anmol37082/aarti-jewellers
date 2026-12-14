@@ -131,6 +131,24 @@
   color: #9c781b;
 }
 
+@media (max-width: 700px) {
+  .root :global(.shop-category-types-list) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding-inline: 2%;
+  }
+
+  .root :global(.shop-category-types-list button) {
+    min-width: 0;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
 .gallery {
   display: grid;
   width: min(100%, 1440px);
