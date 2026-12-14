@@ -250,10 +250,18 @@
     gap: 12px;
     margin-top: 24px;
   }
+
+  .galleryItem {
+    aspect-ratio: 1 / 1.1;
+  }
 }
 
 @media (max-width: 380px) {
   .root :global(.shop-category-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery {
     grid-template-columns: minmax(0, 1fr);
   }
 }
