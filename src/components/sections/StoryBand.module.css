@@ -1,5 +1,5 @@
-.root { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; height: clamp(420px, 42vw, 620px); background: #10392c; color: #fff; transition: grid-template-columns .65s cubic-bezier(.2,.7,.25,1); }
-.root :global(.story-image) { position: relative; height: 100%; min-height: 0; overflow: hidden; background: #e8e1d6; }
+.root { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: minmax(0, 1fr); height: clamp(420px, 42vw, 620px); background: #10392c; color: #fff; transition: grid-template-columns .65s cubic-bezier(.2,.7,.25,1); }
+.root :global(.story-image) { position: relative; align-self: stretch; height: 100%; min-height: 0; overflow: hidden; background: #e8e1d6; }
 .root :global(.story-image img) { object-fit: cover; }
 .root:has(:global(.story-image:hover)) { grid-template-columns: 1.55fr .65fr; }
 .root:has(:global(.story-copy:hover)) { grid-template-columns: .65fr 1.55fr; }

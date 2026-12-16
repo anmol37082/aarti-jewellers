@@ -16,10 +16,10 @@ export default function About() {
     <div className={styles.page}>
       <section className={styles.intro}>
         <div className={styles.introCopy}>
-          <p className={styles.eyebrow}>THE HEART OF AARTI</p>
-          <h1>A story shaped by light</h1>
-          <p>Jewellery is more than adornment. It can carry memory, meaning and a sense of personal style.</p>
-          <Link className={styles.textLink} href="/collections/all">Explore the collections</Link>
+          <p className={styles.eyebrow}>THE AARTI EXPERIENCE</p>
+          <h1>Jewellery that feels personal</h1>
+          <p>The pieces we choose often reflect who we are, what we love and the moments we want to remember.</p>
+          <Link className={styles.textLink} href="/collections/all">DISCOVER OUR COLLECTION</Link>
         </div>
         <div>
           <div className={styles.image}><Image src="/images/hero.webp" alt="AARTI Jewellers featured collection" fill priority sizes="(max-width: 780px) 88vw, 44vw" /></div>
@@ -29,16 +29,16 @@ export default function About() {
       <section className={styles.storyProfile}>
         <div className={styles.profileLogo}><Image src="/brand/logo.webp" alt="AARTI Jewellers logo" width={210} height={150} /></div>
         <div className={styles.profileCopy}>
-          <p className={styles.eyebrow}>A VISUAL LANGUAGE</p>
-          <h2>An expression of considered elegance</h2>
-          <p>The AARTI identity pairs deep green, warm gold and an ornamental mark. The catalogue presents jewellery through its visible design, material and occasion details where those details are available.</p>
+          <p className={styles.eyebrow}>THE AARTI IDENTITY</p>
+          <h2>A look that speaks for Aarti</h2>
+          <p>The AARTI identity brings together deep green, warm gold and a distinctive ornamental design. The catalogue showcases each jewellery piece through its design, materials and details suited to different occasions.</p>
         </div>
       </section>
       <section className={styles.moments}>
         <div className={styles.momentsIntro}>
-          <p className={styles.eyebrow}>MADE FOR YOUR MOMENTS</p>
-          <h2>Find the pieces that feel like you</h2>
-          <p>Browse the catalogue at your own pace, whether you are looking for an everyday favourite or something for a special occasion.</p>
+          <p className={styles.eyebrow}>MADE FOR EVERY OCCASION</p>
+          <h2>Jewellery that feels Perfect for you</h2>
+          <p>From everyday designs to pieces for weddings, celebrations and special moments, find jewellery that suits your style and the occasions you love.</p>
         </div>
         <div className={styles.momentGrid}>
           <article className={styles.momentCard}>
@@ -63,9 +63,9 @@ export default function About() {
       </section>
       <section className={styles.storyNext}>
         <div>
-          <p className={styles.eyebrow}>A LITTLE MORE TO EXPLORE</p>
-          <h2>Have an idea in mind?</h2>
-          <p>Learn more about jewellery design or prepare a brief for a piece of your own.</p>
+          <p className={styles.eyebrow}>HAVE A DESIGN IN MIND?</p>
+          <h2>We’d love to hear your ideas.</h2>
+          <p>Tell us what kind of jewellery you’re looking for, and let’s discuss a design that suits your taste.</p>
         </div>
         <div className={styles.storyNextLinks}>
           <Link className={styles.textLink} href="/design-your-jewellery">Design your jewellery</Link>

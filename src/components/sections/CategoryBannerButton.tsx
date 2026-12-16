@@ -58,7 +58,7 @@ export function CategoryBannerButton() {
 
   return (
     <Link ref={buttonRef} className={`${styles.mag} button button-gold`} href="/collections/all">
-      <span>Explore the collection</span><ArrowUpRight size={15} aria-hidden="true" />
+      <span>VIEW OUR COLLECTION</span><ArrowUpRight size={15} aria-hidden="true" />
     </Link>
   );
 }

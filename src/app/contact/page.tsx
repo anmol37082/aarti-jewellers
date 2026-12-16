@@ -24,9 +24,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   return (
     <div className={styles.page}>
       <section className={`page-hero hero-image-4 ${styles.contactHero}`}>
-        <p className="eyebrow">A PERSONAL NOTE IS ALWAYS WELCOME</p>
-        <h1>Let’s start with what inspires you.</h1>
-        <p>Tell us about a design, an occasion or an idea you would like to explore.</p>
+        <p className="eyebrow">LET’S TALK ABOUT YOUR IDEAS</p>
+        <h1>Have a design in mind?</h1>
+        <p>Tell us what you're looking for. It could be a design you love, a special occasion or a piece of jewellery you'd like to make your own.</p>
       </section>
       <section className={`page-body ${styles.contactBody}`}>
         {hasProductEnquiry && <div className={styles.productDraft}><EnquiryDraft product={product!} code={code!} url={url!} /></div>}

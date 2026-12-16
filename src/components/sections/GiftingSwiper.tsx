@@ -16,24 +16,24 @@ type SliderState = {
 
 const bridalQuotes = [
   {
-    title: "Every Bride Deserves to Feel Like a Queen.",
-    copy: "Celebrate your special day with exquisite jewellery that reflects your grace, elegance and royal beauty.",
+    title: "A Beautiful Look for Your Big Day",
+    copy: "Find the jewellery that completes your bridal look and adds to the beauty of your wedding celebrations.",
   },
   {
-    title: "Beauty That Lives Beyond the Wedding Day.",
-    copy: "Timeless designs crafted to make every wedding moment unforgettable and every memory precious.",
+    title: "Jewellery for Moments Worth Celebrating",
+    copy: "Elegant designs to make family gatherings, weddings and festivities even more memorable.",
   },
   {
-    title: "A Timeless Sparkle for Her Forever Moments.",
-    copy: "Discover beautiful creations that add a touch of brilliance to the moments you cherish forever.",
+    title: "Jewellery That Feels Like Her",
+    copy: "From everyday favourites to statement pieces, find designs that reflect her taste and complement her wardrobe.",
   },
   {
-    title: "Because Every Love Story Deserves Its Own Shine.",
-    copy: "Celebrate your unique love story with jewellery that speaks of romance, elegance and everlasting beauty.",
+    title: "Made for Days Filled with Happiness",
+    copy: "Beautiful jewellery to wear while celebrating life's happiest occasions with family and loved ones.",
   },
   {
-    title: "Jewels That Become a Part of Her Memories.",
-    copy: "More than just jewellery, every piece holds emotions, celebrates traditions and becomes a treasure for generations.",
+    title: "Jewellery for Moments Worth Celebrating",
+    copy: "Beautiful designs to complement your favourite outfits and make family gatherings, weddings and festive celebrations even more special.",
   },
 ];
 
@@ -79,7 +79,7 @@ export function GiftingSwiper({ items }: { items: Product[] }) {
 
   return (
     <section className={styles.section} aria-label="Bridal collection">
-      <SectionTitle kicker="FOR YOUR SPECIAL DAY" title="Bridal collection" copy="Discover statement jewellery for the moments you will always remember." />
+      <SectionTitle kicker="MADE FOR YOUR WEDDING MOMENTS" title="Bridal Collection" copy="From your first ceremony to the wedding celebrations, find jewellery that makes every bridal look feel special." />
       {product && (
         <div className={styles.showcase}>
           <blockquote className={styles.quote} key={slider.active} aria-live="polite">

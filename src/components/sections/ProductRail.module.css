@@ -498,6 +498,14 @@
   font-size: clamp(18px, 1.7vw, 22px);
 }
 
+.root:global(.closer-look-section) :global(.product-name) {
+  display: none;
+}
+
+.root:global(.closer-look-section) :global(.product-meta > span) {
+  display: none;
+}
+
 @media (max-width: 780px) {
   .root:global(.editorial-product-section) {
     padding-block: 60px;

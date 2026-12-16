@@ -89,13 +89,14 @@ export function BrandIntroduction() {
         </div>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>ABOUT AARTI</p>
-          <h2 id="brand-introduction-title">Jewellery that feels like your own.</h2>
+          <h2 id="brand-introduction-title">A touch of beauty for every big moment.</h2>
           <div className={styles.details}>
-            <p>Some pieces become part of the everyday. Others mark a moment you'll always remember. Explore jewellery chosen for the way it lets you express your own style.</p>
-            <Link href="/about" className={styles.link}>Discover the AARTI story <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <p>From everyday moments to life's biggest celebrations, jewellery has a special place in our stories. At Aarti Jewellers, we celebrate this connection with designs that bring joy to every occasion and memories that stay for years.</p>
+            <Link href="/about" className={styles.link}>EXPLORE THE AARTI LEGACY <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>
     </section>
   );
 }
+
